@@ -424,6 +424,8 @@ export default function DiagramView({ model }: { model: string }) {
     }
   }, [])
 
+  // The dialog is only on the page once the model is shown, and a URL with compare= asks for it before that.
+  const diagramReady = !loading && spec !== null
   useEffect(() => {
     if (showCompareModal) {
       // Place focus without opening suggestions or starting an extra search.
@@ -440,7 +442,7 @@ export default function DiagramView({ model }: { model: string }) {
     compareTriggerRef.current = null
     setShowCompareSuggestions(false)
     if (trigger.isConnected) trigger.focus({ preventScroll: true })
-  }, [showCompareModal])
+  }, [showCompareModal, diagramReady])
 
   // Search Hugging Face only while the comparison input is active.
   useEffect(() => {
